@@ -1,0 +1,17 @@
+build/
+__pycache__/
+*.ghw
+*.vcd
+# Vivado
+*.jou
+*.log
+*.str
+.Xil/
+xsim.dir/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.dcp
+*.bit
