@@ -5,22 +5,25 @@
   python run.py tb_hamming74  one test
 """
 import pathlib
+import shutil
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 FLAGS = ["--std=08", f"--workdir={BUILD}"]
+# GHDL from PATH, or a copy unpacked next to the repository
+LOCAL = ROOT.parent / "tools" / "ghdl" / "bin" / "ghdl.exe"
+GHDL = shutil.which("ghdl") or (str(LOCAL) if LOCAL.exists() else None)
 
 
 def ghdl(*args):
-    try:
-        return subprocess.run(["ghdl", *args], cwd=BUILD).returncode
-    except FileNotFoundError:
-        sys.exit("ghdl not found: install it and open a new terminal")
+    return subprocess.run([GHDL, *args], cwd=BUILD).returncode
 
 
 def main():
+    if GHDL is None:
+        sys.exit("ghdl not found: install it, or unpack it to ../tools/ghdl")
     BUILD.mkdir(exist_ok=True)
     benches = sorted((ROOT / "tb").glob("tb_*.vhd"))
     names = sys.argv[1:] or [b.stem for b in benches]
